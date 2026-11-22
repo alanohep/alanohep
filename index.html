@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261117163857" />
+  <link rel="stylesheet" href="style.css?v=20261122120000" />
 </head>
 <body class="splash-open">
 
@@ -29,6 +29,13 @@
   <div class="splash" id="splash">
     <canvas id="snake" aria-label="Snake game"></canvas>
     <button class="splash-enter" id="splashEnter">Enter</button>
+    <!-- Touch screens: arrow pad under the board (snake.js shows and places it) -->
+    <div class="snake-pad" id="snakePad">
+      <button data-dir="up"    aria-label="Up"><svg viewBox="0 0 10 10"><polygon points="5,1.5 9,7.5 1,7.5"/></svg></button>
+      <button data-dir="left"  aria-label="Left"><svg viewBox="0 0 10 10"><polygon points="1.5,5 7.5,1 7.5,9"/></svg></button>
+      <button data-dir="right" aria-label="Right"><svg viewBox="0 0 10 10"><polygon points="8.5,5 2.5,1 2.5,9"/></svg></button>
+      <button data-dir="down"  aria-label="Down"><svg viewBox="0 0 10 10"><polygon points="5,8.5 9,2.5 1,2.5"/></svg></button>
+    </div>
   </div>
 
   <!-- HERO -->
@@ -304,7 +311,7 @@
   <!-- Hover preview -->
   <div id="thumb-preview"><img alt="" /><video muted playsinline loop preload="none"></video></div>
 
-  <script src="script.js?v=20261117163857"></script>
-  <script src="snake.js?v=20261117163857"></script>
+  <script src="script.js?v=20261122120000"></script>
+  <script src="snake.js?v=20261122120000"></script>
 </body>
 </html>

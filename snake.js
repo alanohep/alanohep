@@ -20,8 +20,10 @@
   const BLOCK = { x: 0, y: 0, w: 7, h: 3 }; // cells covered by the ENTER button (centred in layout())
   const FILL = 0.7;                         // share of the free board the starting snake covers
 
-  const touchDevice = matchMedia('(pointer: coarse)').matches;
-  const HINT = touchDevice ? 'TAP TO PLAY' : 'PRESS ANY KEY TO PLAY';
+  const touchDevice = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && matchMedia('(hover: none)').matches;
+  const HINT = touchDevice ? 'TAP AN ARROW TO PLAY' : 'PRESS ANY KEY TO PLAY';
+  const pad = document.getElementById('snakePad');
+  if (touchDevice && pad) splash.classList.add('has-pad');
 
   // The board fills the screen: cell size comes from the screen, then as many cells as fit
   let cell = 16, COLS = 24, ROWS = 16, ox = 0, oy = 0, W = 0, H = 0;
@@ -130,17 +132,32 @@
   function layout() {
     W = window.innerWidth;
     H = window.innerHeight;
+    // Touch screens: keep a strip for the arrow pad, under the board (or to its right when
+    // the phone is held sideways). BW × BH is what's left for the board.
+    const side = W > H;
+    const padSpace = !touchDevice ? 0 : side ? Math.round(Math.min(W * 0.34, H * 0.95, 260))
+                                             : Math.round(Math.min(H * 0.34, W * 0.75, 260));
+    const BW = side ? W - padSpace : W, BH = side ? H : H - padSpace;
     // Before the game starts, refit the board; once it's running keep the grid and only re-centre
     if (state === 'ready') {
-      cell = Math.max(14, Math.floor(Math.min(W, H) / 20));
-      COLS = Math.floor(W / cell);
-      ROWS = Math.floor(H / cell - HEADER - FOOTER);
+      cell = Math.max(12, Math.floor(Math.min(BW, BH) / 20));
+      COLS = Math.floor(BW / cell);
+      ROWS = Math.floor(BH / cell - HEADER - FOOTER);
       BLOCK.x = Math.floor((COLS - BLOCK.w) / 2);
       BLOCK.y = Math.floor((ROWS - BLOCK.h) / 2);
       reset();
     }
-    ox = Math.floor((W - COLS * cell) / 2);
-    oy = Math.floor((H - (ROWS + HEADER + FOOTER) * cell) / 2);
+    ox = Math.max(0, Math.floor((BW - COLS * cell) / 2));
+    oy = Math.max(0, Math.floor((BH - (ROWS + HEADER + FOOTER) * cell) / 2));
+
+    if (touchDevice && pad) {
+      const size = Math.round(padSpace * 0.9);
+      Object.assign(pad.style, {
+        width: size + 'px', height: size + 'px',
+        left: (side ? BW + (padSpace - size) / 2 : (W - size) / 2) + 'px',
+        top:  (side ? (H - size) / 2 : BH + (padSpace - size) / 2) + 'px',
+      });
+    }
 
     const dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(W * dpr);
@@ -317,8 +334,26 @@
     touchStart = { x: t.clientX, y: t.clientY };
   }, { passive: true });
 
+  // Arrow pad: a press starts the game (if needed) and turns right away
+  const PAD_DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  if (pad) pad.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const [x, y] = PAD_DIRS[btn.dataset.dir];
+      btn.classList.add('pressed');
+      if (state === 'ready') start();
+      if (state === 'playing') turn(x, y);
+      if (navigator.vibrate) navigator.vibrate(8);
+    });
+    const release = () => btn.classList.remove('pressed');
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointerleave', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+  });
+
   splash.addEventListener('touchend', e => {
-    if (!touchStart || e.target === enterBtn) return;
+    if (!touchStart || e.target === enterBtn || (pad && pad.contains(e.target))) { touchStart = null; return; }
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
     touchStart = null;

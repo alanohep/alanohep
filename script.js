@@ -102,7 +102,8 @@ const heroSides  = { film: document.querySelector('.hero-side[data-side="film"]'
 const reelSrc    = { film: 'videos/film-reel.mp4', commercial: 'videos/commercial-reel.mp4' };
 let side = null;
 let genre = null; // subgenre currently shown in the hero (computers only)
-const isPhone = matchMedia('(max-width: 640px)'); // phones: tabs instead of the split
+// phones (also held sideways): tabs instead of the split — keep in sync with the PHONE section of style.css
+const isPhone = matchMedia('(max-width: 640px), (hover: none) and (max-height: 540px)');
 
 // Film rows carry their subgenre in the HTML (data-genre); commercial rows get it from their category
 const COMMERCIAL_GENRES = { 'Sports': 'sports', 'Fashion': 'fashion', 'Beauty': 'beauty', 'Branded & Social': 'branded' };
@@ -156,6 +157,7 @@ setSide(isPhone.matches ? 'film' : (Math.random() < 0.5 ? 'film' : 'commercial')
   const first  = heroSides[side].querySelector('video');
   const second = heroSides[side === 'film' ? 'commercial' : 'film'].querySelector('video');
   first.preload = 'auto';
+  if (isPhone.matches) return; // phones: save data, the other reel loads when its tab is opened
   const loadSecond = () => { second.preload = 'auto'; }; // upgrading preload resumes the download
   if (first.readyState >= 4) loadSecond();
   else first.addEventListener('canplaythrough', loadSecond, { once: true });

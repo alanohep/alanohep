@@ -580,6 +580,40 @@ body.splash-open { overflow: hidden; }
 .splash-enter:hover,
 .splash-enter:focus-visible { background: #f5c400; color: #0a0a0a; outline: 3px solid #0a0a0a; outline-offset: -3px; }
 
+/* Arrow pad for touch screens: a cross of four black keys in the LCD style */
+.snake-pad { display: none; }
+.splash.has-pad .snake-pad {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-areas: ". up ." "left . right" ". down .";
+  gap: 6px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.snake-pad button {
+  background: #0a0a0a;
+  color: #f5c400;
+  border: none;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.06s, background 0.06s;
+}
+.snake-pad button svg { width: 42%; height: 42%; fill: currentColor; }
+.snake-pad button.pressed { transform: scale(0.92); background: #2a2a2a; }
+.snake-pad [data-dir="up"]    { grid-area: up; }
+.snake-pad [data-dir="down"]  { grid-area: down; }
+.snake-pad [data-dir="left"]  { grid-area: left; }
+.snake-pad [data-dir="right"] { grid-area: right; }
+
 /* ─── SPLIT HERO: subgenres ─── */
 /* As the cursor moves down a side, that side's subgenre at the cursor's height emerges in
    big type over the reel, which keeps playing behind it (script.js picks it). Computers only. */
@@ -661,28 +695,30 @@ body[data-side] .work-row:hover { opacity: 1; }
 .reel-close:hover { color: var(--text); }
 
 /* Computers switch side with the cursor, so the Film / Commercial menu links are phone-only (tabs) */
-@media (min-width: 641px) {
-  .corner.top-right a[href="#film"],
-  .corner.top-right a[href="#commercial"] { display: none; }
-}
+.corner.top-right a[href="#film"],
+.corner.top-right a[href="#commercial"] { display: none; }
 
-/* ─── PHONE ─── */
-@media (max-width: 640px) {
+/* ─── PHONE ─── (also phones held sideways: touch screen, short height; keep in sync with script.js) */
+@media (max-width: 640px), (hover: none) and (max-height: 540px) {
+  .corner.top-right a[href="#film"],
+  .corner.top-right a[href="#commercial"] { display: inline; }
   .container { padding: 0 1.25rem; }
 
-  /* Hero corners: tighter to the edges */
-  .corner.top-left     { top: 1.25rem; left: 1.25rem; }
+  /* Hero corners: tighter to the edges, sized so name and menu never collide */
+  .corner.top-left     { top: 1.25rem; left: 1.25rem; max-width: calc(50vw - 1rem); gap: 0.25rem; }
   .music-line          { right: 1.25rem; }
-  .corner.top-right    { top: 1.25rem; right: 1.25rem; gap: 1.1rem; }
+  .corner.top-right    { top: 1.1rem; right: 1.25rem; gap: 0.85rem; }
   .corner.bottom-left  { bottom: 1.25rem; left: 1.25rem; }
   .corner.bottom-right { bottom: 1.25rem; right: 1.25rem; }
-  .hero-name { font-size: 1rem; }
-  .hero-role { font-size: 0.7rem; letter-spacing: 0.1em; }
-  .corner.top-right a,
+  .hero-name { font-size: 0.95rem; white-space: nowrap; }
+  .hero-role { font-size: 0.6rem; letter-spacing: 0.05em; line-height: 1.5; }
+  .hero-role .sep { margin: 0 0.35em; }
+  .corner.top-right a { font-size: 0.8rem; }
   .corner.bottom-left a,
-  .corner.bottom-right a { font-size: 0.9rem; }
-  .now-playing { font-size: 0.62rem; max-width: calc(100vw - 2.5rem); }
+  .corner.bottom-right a { font-size: 0.85rem; padding: 0.4rem 0; } /* bigger tap target */
+  .now-playing { font-size: 0.62rem; max-width: calc(50vw - 1.5rem); padding: 0.3rem 0; }
   .lang-toggle { padding: 0.4rem 0.6rem; } /* bigger tap target */
+  .hero-main { cursor: default; }
   .hero-main { touch-action: pan-y; }
   .genre-labels { display: none; } /* no cursor on phones */
 
@@ -751,4 +787,13 @@ body[data-side] .work-row:hover { opacity: 1; }
   .about-close { right: 1.25rem; padding: 0.5rem; }
   .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .about-bio { font-size: 1rem; }
+}
+
+/* Phone held sideways: the hero is short and wide, so keep the carousel tiles smaller */
+@media (hover: none) and (max-height: 540px) and (min-width: 641px) {
+  .strip-images { height: 26vw; }
+  .strip-item { width: 44vw; }
+  .strip-info { grid-template-columns: 2fr 1fr; padding: 0.6rem 1.25rem; }
+  .strip-info-col:first-child { display: none; }
+  .strip-info-about { align-items: flex-end; text-align: right; }
 }
