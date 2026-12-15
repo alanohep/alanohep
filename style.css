@@ -615,8 +615,8 @@ body.splash-open { overflow: hidden; }
 .snake-pad [data-dir="right"] { grid-area: right; }
 
 /* ─── SPLIT HERO: subgenres ─── */
-/* As the cursor moves down a side, that side's subgenre at the cursor's height emerges in
-   big type over the reel, which keeps playing behind it (script.js picks it). Computers only. */
+/* The subgenres of both sides (Film left, Commercial right) are always listed in big type over the reel; the one at
+   the cursor's height grows and glows (script.js picks it). Computers only. */
 .hero-side { z-index: 0; }
 
 .genre-labels {
@@ -625,9 +625,13 @@ body.splash-open { overflow: hidden; }
   bottom: 0;
   width: 50%;
   pointer-events: none;
+  z-index: 2; /* above the reels and the veil, under the corners */
 }
-.hero-side[data-side="film"] .genre-labels { left: 0; }
-.hero-side[data-side="commercial"] .genre-labels { right: 0; }
+.genre-labels[data-side="film"] { left: 0; }
+.genre-labels[data-side="commercial"] { right: 0; }
+/* The side not being shown goes a darker grey */
+body[data-side="commercial"] .genre-labels[data-side="film"] span,
+body[data-side="film"] .genre-labels[data-side="commercial"] span { color: #8a8782; opacity: 0.4; }
 
 .genre-labels span {
   position: absolute;
@@ -640,11 +644,15 @@ body.splash-open { overflow: hidden; }
   text-transform: uppercase;
   color: var(--text);
   text-shadow: 0 2px 24px rgba(0,0,0,0.55);
-  transform: translateY(calc(-50% + 14px));
-  opacity: 0;
-  transition: opacity 0.35s ease, transform 0.45s ease;
+  transform: translateY(-50%) scale(1);
+  opacity: 0.55; /* always visible; the one under the cursor grows and glows */
+  transition: opacity 0.35s ease, transform 0.35s ease, text-shadow 0.35s ease, color 0.4s ease;
 }
-.genre-labels span.active { opacity: 1; transform: translateY(-50%); }
+.genre-labels span.active {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.25);
+  text-shadow: 0 0 18px rgba(255,255,255,0.55), 0 0 42px rgba(255,255,255,0.25), 0 2px 24px rgba(0,0,0,0.55);
+}
 
 /* After clicking a subgenre, the list highlights only its projects */
 body[data-genre] .work-row { opacity: 0.28; }

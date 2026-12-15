@@ -169,13 +169,13 @@ setSide(isPhone.matches ? 'film' : (Math.random() < 0.5 ? 'film' : 'commercial')
 const GENRE_TOP = 0.22, GENRE_BOTTOM = 0.88; // share of the hero height the bands cover
 
 function genreItems(name) {
-  return [...heroSides[name].querySelectorAll('.genre-labels span')].map(s => s.dataset.genre);
+  return [...document.querySelectorAll(`.genre-labels[data-side="${name}"] span`)].map(s => s.dataset.genre);
 }
 
 function placeGenreLabels() {
   const h = heroMain.clientHeight;
   for (const name of Object.keys(heroSides)) {
-    const spans = heroSides[name].querySelectorAll('.genre-labels span');
+    const spans = document.querySelectorAll(`.genre-labels[data-side="${name}"] span`);
     const band = (GENRE_BOTTOM - GENRE_TOP) * h / spans.length;
     spans.forEach((s, i) => { s.style.top = GENRE_TOP * h + band * (i + 0.5) + 'px'; });
   }

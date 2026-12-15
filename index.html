@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261122120000" />
+  <link rel="stylesheet" href="style.css?v=20261214120000" />
 </head>
 <body class="splash-open">
 
@@ -51,22 +51,24 @@
            On phones there's no split: Film / Commercial in the top menu work as tabs. -->
       <div class="hero-side" data-side="film">
         <video class="hero-featured" src="videos/film-reel-bg.mp4" poster="images/film-reel-poster.jpg" muted loop playsinline preload="metadata"></video>
-        <div class="genre-labels">
-          <span data-genre="fiction" data-en="Fiction" data-es="Ficción">Fiction</span>
-          <span data-genre="documentary" data-en="Documentary" data-es="Documental">Documentary</span>
-          <span data-genre="trailer" data-en="Trailer &amp; Promotion" data-es="Tráiler y Promoción">Trailer &amp; Promotion</span>
-        </div>
       </div>
       <div class="hero-side" data-side="commercial">
         <video class="hero-featured" src="videos/commercial-reel-bg.mp4" poster="images/commercial-reel-poster.jpg" muted loop playsinline preload="metadata"></video>
-        <div class="genre-labels">
-          <span data-genre="sports" data-en="Sports" data-es="Deportes">Sports</span>
-          <span data-genre="fashion" data-en="Fashion" data-es="Moda">Fashion</span>
-          <span data-genre="beauty" data-en="Beauty" data-es="Belleza">Beauty</span>
-          <span data-genre="branded" data-en="Branded &amp; Social" data-es="Branded y Social">Branded &amp; Social</span>
-        </div>
       </div>
       <div class="hero-veil"></div>
+
+      <!-- Subgenres of both sides, always on screen whichever reel is playing behind -->
+      <div class="genre-labels" data-side="film">
+        <span data-genre="fiction" data-en="Fiction" data-es="Ficción">Fiction</span>
+        <span data-genre="documentary" data-en="Documentary" data-es="Documental">Documentary</span>
+        <span data-genre="trailer" data-en="Trailer &amp; Promotion" data-es="Tráiler y Promoción">Trailer &amp; Promotion</span>
+      </div>
+      <div class="genre-labels" data-side="commercial">
+        <span data-genre="sports" data-en="Sports" data-es="Deportes">Sports</span>
+        <span data-genre="fashion" data-en="Fashion" data-es="Moda">Fashion</span>
+        <span data-genre="beauty" data-en="Beauty" data-es="Belleza">Beauty</span>
+        <span data-genre="branded" data-en="Branded &amp; Social" data-es="Branded y Social">Branded &amp; Social</span>
+      </div>
 
       <div class="corner top-left">
         <span class="hero-name">Alan Ohep</span>
@@ -311,7 +313,7 @@
   <!-- Hover preview -->
   <div id="thumb-preview"><img alt="" /><video muted playsinline loop preload="none"></video></div>
 
-  <script src="script.js?v=20261122120000"></script>
+  <script src="script.js?v=20261214120000"></script>
   <script src="snake.js?v=20261122120000"></script>
 </body>
 </html>
