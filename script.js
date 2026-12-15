@@ -307,6 +307,8 @@ for (let i = SITE_TRACKS.length - 1; i > 0; i--) {
 }
 
 const music           = document.getElementById('bgMusic');
+const DEFAULT_VOLUME = Math.pow(10, -3 / 20); // 3 dB below full (about 71%)
+music.volume = DEFAULT_VOLUME;
 const nowPlayingTitle = document.getElementById('nowPlayingTitle');
 const nowPlayingMark  = document.getElementById('nowPlayingMark');
 let playlist = GAME_TRACKS;
@@ -362,7 +364,7 @@ if (document.fonts) document.fonts.ready.then(placeMusicLine);
 // under the name plays them again. The song line itself and the ES/EN toggle don't stop them.
 document.addEventListener('click', e => {
   if (document.body.classList.contains('splash-open')) return; // still on the entry game
-  if (e.target.closest('#nowPlaying, #langToggle')) return;
+  if (e.target.closest('#nowPlaying, #musicVolume, #langToggle')) return;
   if (e.target.closest('a, button, .hero-main, .work-row')) music.pause();
 }, true);
 
@@ -375,3 +377,27 @@ nowPlayingBtn.addEventListener('click', () => {
 });
 music.addEventListener('play',  () => { nowPlayingIcon.textContent = '❚❚'; });
 music.addEventListener('pause', () => { nowPlayingIcon.textContent = '▶'; });
+
+// Volume: the speaker mutes / unmutes; the slider (computers) sets the level.
+// (Phones ignore volume set by a page, so there it's only mute.)
+const musicVolume  = document.getElementById('musicVolume');
+const volumeSlider = document.getElementById('volumeSlider');
+const volumeBtn    = document.getElementById('volumeBtn');
+function showVolume() {
+  const level = music.muted ? 0 : music.volume;
+  volumeSlider.value = level;
+  volumeSlider.style.setProperty('--vol', level * 100 + '%');
+  musicVolume.classList.toggle('muted', level === 0);
+}
+volumeSlider.addEventListener('input', () => {
+  music.volume = +volumeSlider.value;
+  music.muted = music.volume === 0;
+});
+volumeBtn.addEventListener('click', () => {
+  if (music.muted || music.volume === 0) {
+    if (music.volume === 0) music.volume = DEFAULT_VOLUME;
+    music.muted = false;
+  } else music.muted = true;
+});
+music.addEventListener('volumechange', showVolume);
+showVolume();
