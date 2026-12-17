@@ -178,10 +178,12 @@ a { color: inherit; text-decoration: none; }
 }
 
 .corner.top-left {
-  top: 2rem; left: 2.5rem;
+  top: 2rem; left: 50%;
+  transform: translateX(-50%); /* name centred at the top */
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 0.35rem;
 }
 
@@ -195,10 +197,11 @@ a { color: inherit; text-decoration: none; }
 /* The song line stays up in the hero (it scrolls away with the page) */
 .music-line {
   position: absolute;
-  right: 2.5rem;
-  top: 4rem; /* script.js sets the exact spot, right under Film / Commercial / ES */
+  left: 2.5rem;
+  top: 4rem; /* script.js sets the exact spot, level with the line under Film / Commercial / ES */
   z-index: 10;
   display: flex;
+  flex-direction: row-reverse; /* play button at the left edge, volume after it */
   align-items: center;
   gap: 0.5rem;
 }
@@ -231,7 +234,7 @@ body.scrolled::before { opacity: 1; }
 .hero-name {
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 1.1rem;
+  font-size: 1.35rem;
   font-weight: 500;
   color: var(--text);
 }
@@ -519,10 +522,10 @@ footer {
   padding: 0;
   font-family: var(--font);
   font-weight: 300;
-  text-align: right;
+  text-align: left;
   cursor: pointer;
   transition: color 0.2s;
-  font-size: 0.75rem;
+  font-size: 0.875rem; /* 14px */
   color: rgba(240,237,232,0.55);
   white-space: nowrap;
   overflow: hidden;
@@ -538,7 +541,7 @@ footer {
 .music-volume { display: flex; align-items: center; gap: 0.35rem; }
 .volume-btn {
   background: none; border: none; padding: 0; cursor: pointer;
-  width: 1.05rem; height: 1.05rem;
+  width: 1.2rem; height: 1.2rem;
   color: rgba(240,237,232,0.55);
   transition: color 0.2s;
 }
@@ -741,8 +744,9 @@ body[data-side] .work-row:hover { opacity: 1; }
   .container { padding: 0 1.25rem; }
 
   /* Hero corners: tighter to the edges, sized so name and menu never collide */
-  .corner.top-left     { top: 1.25rem; left: 1.25rem; max-width: calc(50vw - 1rem); gap: 0.25rem; }
-  .music-line          { right: 1.25rem; }
+  .corner.top-left     { top: 1.25rem; left: 1.25rem; max-width: calc(50vw - 1rem); gap: 0.25rem;
+                         transform: none; align-items: flex-start; text-align: left; } /* no room to centre next to the menu */
+  .music-line          { left: auto; right: 1.25rem; flex-direction: row; }
   .corner.top-right    { top: 1.1rem; right: 1.25rem; gap: 0.85rem; }
   .corner.bottom-left  { bottom: 1.25rem; left: 1.25rem; }
   .corner.bottom-right { bottom: 1.25rem; right: 1.25rem; }
@@ -754,7 +758,7 @@ body[data-side] .work-row:hover { opacity: 1; }
   .corner.bottom-right a { font-size: 0.85rem; padding: 0.4rem 0; } /* bigger tap target */
   #volumeSlider { display: none; } /* phones set the volume with their own buttons */
   .volume-btn { width: 1.2rem; height: 1.2rem; padding: 0.3rem 0; box-sizing: content-box; } /* bigger tap target */
-  .now-playing { font-size: 0.7rem; max-width: calc(50vw - 1.5rem); padding: 0.3rem 0; }
+  .now-playing { font-size: 0.7rem; text-align: right; max-width: calc(50vw - 1.5rem); padding: 0.3rem 0; }
   .lang-toggle { padding: 0.4rem 0.6rem; } /* bigger tap target */
   .hero-main { cursor: default; }
   .hero-main { touch-action: pan-y; }
