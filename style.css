@@ -228,8 +228,7 @@ body.scrolled::before { opacity: 1; }
   gap: 2rem;
 }
 
-.corner.bottom-left { bottom: 2rem; left: 2.5rem; }
-.corner.bottom-right { bottom: 2rem; right: 2.5rem; }
+.corner.bottom-center { bottom: 2rem; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 
 .hero-name {
   text-transform: uppercase;
@@ -252,8 +251,8 @@ body.scrolled::before { opacity: 1; }
 }
 
 .corner.top-right a,
-.corner.bottom-left a,
-.corner.bottom-right a {
+.corner.bottom-center a,
+.reel-cta a {
   font-size: 1rem;
   font-weight: 400;
   color: rgba(240,237,232,0.65);
@@ -261,8 +260,11 @@ body.scrolled::before { opacity: 1; }
 }
 
 .corner.top-right a:hover,
-.corner.bottom-left a:hover,
-.corner.bottom-right a:hover { color: var(--text); }
+.corner.bottom-center a:hover,
+.reel-cta a:hover { color: var(--text); }
+
+/* Watch Reel: centred at the end of the work list */
+.reel-cta { text-align: center; margin-top: 3.5rem; }
 
 .lang-toggle {
   background: none;
@@ -510,12 +512,6 @@ footer {
 .row-thumb { display: none; }
 
 /* ─── BACKGROUND MUSIC ─── */
-.corner.bottom-left {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
 .now-playing {
   background: none;
   border: none;
@@ -748,14 +744,14 @@ body[data-side] .work-row:hover { opacity: 1; }
                          transform: none; align-items: flex-start; text-align: left; } /* no room to centre next to the menu */
   .music-line          { left: auto; right: 1.25rem; flex-direction: row; }
   .corner.top-right    { top: 1.1rem; right: 1.25rem; gap: 0.85rem; }
-  .corner.bottom-left  { bottom: 1.25rem; left: 1.25rem; }
-  .corner.bottom-right { bottom: 1.25rem; right: 1.25rem; }
+  .corner.bottom-center { bottom: 1.25rem; }
+  .reel-cta { margin-top: 2.5rem; }
   .hero-name { font-size: 0.95rem; white-space: nowrap; }
   .hero-role { font-size: 0.6rem; letter-spacing: 0.05em; line-height: 1.5; }
   .hero-role .sep { margin: 0 0.35em; }
   .corner.top-right a { font-size: 0.8rem; }
-  .corner.bottom-left a,
-  .corner.bottom-right a { font-size: 0.85rem; padding: 0.4rem 0; } /* bigger tap target */
+  .corner.bottom-center a,
+  .reel-cta a { font-size: 0.85rem; padding: 0.4rem 0; } /* bigger tap target */
   #volumeSlider { display: none; } /* phones set the volume with their own buttons */
   .volume-btn { width: 1.2rem; height: 1.2rem; padding: 0.3rem 0; box-sizing: content-box; } /* bigger tap target */
   .now-playing { font-size: 0.7rem; text-align: right; max-width: calc(50vw - 1.5rem); padding: 0.3rem 0; }
