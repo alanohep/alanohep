@@ -178,7 +178,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .corner.top-left {
-  top: 2rem; left: 50%;
+  top: 3rem; left: 50%;
   transform: translateX(-50%); /* name centred at the top */
   display: flex;
   flex-direction: column;
@@ -198,7 +198,7 @@ a { color: inherit; text-decoration: none; }
 .music-line {
   position: absolute;
   left: 2.5rem;
-  top: 4rem; /* script.js sets the exact spot, level with the line under Film / Commercial / ES */
+  top: 4rem; /* script.js sets the exact spot: level with the middle between the name and the line under it */
   z-index: 10;
   display: flex;
   flex-direction: row-reverse; /* play button at the left edge, volume after it */
@@ -234,7 +234,7 @@ body.scrolled::before { opacity: 1; }
 .hero-name {
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   font-weight: 500;
   color: var(--text);
 }

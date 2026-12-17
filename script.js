@@ -347,16 +347,26 @@ music.addEventListener('ended', () => { loadTrack(trackIndex + 1); music.play().
 
 loadTrack(0);
 
-// The song line stays in the hero (the menu above it is fixed); line it up right under
-// Film / Commercial / ES in the top-right corner
+// The song line stays in the hero (the corners above it are fixed). On computers it sits on the
+// left, level with the middle between the centred name and the line under it; on phones it goes
+// right under Film / Commercial / ES in the top-right corner
 const musicLine = document.getElementById('musicLine');
 const topMenu   = document.querySelector('.corner.top-right');
+const heroName  = document.querySelector('.hero-name');
+const heroRole  = document.querySelector('.hero-role');
 function placeMusicLine() {
-  // The menu is fixed, so its position on screen is the same as at the top of the hero
-  musicLine.style.top = topMenu.getBoundingClientRect().bottom + 8 + 'px';
+  // The corners are fixed, so their position on screen is the same as at the top of the hero
+  if (isPhone.matches) {
+    musicLine.style.top = topMenu.getBoundingClientRect().bottom + 8 + 'px';
+    return;
+  }
+  const n = heroName.getBoundingClientRect(), r = heroRole.getBoundingClientRect();
+  const middle = ((n.top + n.bottom) / 2 + (r.top + r.bottom) / 2) / 2;
+  musicLine.style.top = middle - musicLine.offsetHeight / 2 + 'px';
 }
 placeMusicLine();
 window.addEventListener('resize', placeMusicLine);
+isPhone.addEventListener('change', placeMusicLine);
 if (document.fonts) document.fonts.ready.then(placeMusicLine);
 
 // The site's songs keep playing until the visitor clicks something else on the page
